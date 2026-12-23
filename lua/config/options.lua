@@ -104,6 +104,8 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 -- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
   callback = function()
-    vim.hl.on_yank()
+    -- hl_op replaces on_yank in 0.13; fall back for 0.12
+    local hl = vim.hl.hl_op or vim.hl.on_yank
+    hl()
   end,
 })
